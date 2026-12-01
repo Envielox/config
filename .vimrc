@@ -145,13 +145,12 @@
     Plugin 'tpope/vim-repeat'           " . Works with compound commands
     Plugin 'tpope/vim-unimpaired'       " Some cool mappings
     Plugin 'tpope/vim-speeddating'      " <C-a> works for dates
-    "Plugin 'google/vim-searchindex'     " Show search summary
+    " Plugin 'google/vim-searchindex'     " Show search summary
     " Plugin 'ConradIrwin/vim-bracketed-paste'   " No need for set paste
     Plugin 'chrisbra/vim-diff-enhanced' " Better algorithm for diffing
     " Plugin 'kana/vim-smartword'       " Smarter word detection?
     " Plugin 'sk1418/QFGrep'            " Ag on quickfix window
-    "
-
+    " Plugin 'kovisoft/slimv'
 
     " General Programming {
        Plugin 'scrooloose/syntastic' " Syntax checker
@@ -633,6 +632,12 @@
     set spelllang=en,pl
     set guioptions=
     if WINDOWS()
+        set belloff=all
+        set noerrorbells visualbell t_vb=
+        autocmd GUIEnter * set visualbell t_vb=
+    endif
+
+    if WINDOWS()
         set guifont=Sauce_Code_Powerline:h11:cEASTEUROPE:qDRAFT
     else
         set guifont=Source\ Code\ Pro\ for\ Powerline\ 10
@@ -750,6 +755,57 @@
     call InitializeDirectories()
     " }
 
+" }
+
+" Python Interpreter {
+
+function! RunInPythonREPL()
+  update
+  let l:buf = bufnr('py -3.15')
+
+  if l:buf == -1
+    " 1. REPL doesn't exist yet: create split and start Python
+    botright 12new
+    call term_start('py -3.15 -i', {'curwin': 1, 'term_finish': 'close'})
+    wincmd p
+  elseif bufwinnr(l:buf) == -1
+    " 2. REPL exists as a hidden buffer: reopen it in a bottom split
+    execute 'botright 12sbuffer ' . l:buf
+    wincmd p
+  endif
+
+  let l:file = substitute(expand('%:p'), '\\', '/', 'g')
+  call term_sendkeys('py -3.15', "exec(open('" . l:file . "', encoding='utf-8').read())\<CR>")
+endfunction
+
+" Copy the last non-empty output line from the Python terminal to the Windows clipboard
+function! CopyLastPythonLine()
+  let l:buf = bufnr('py -3.15')
+  if l:buf == -1
+    echo "Python REPL is not running."
+    return
+  endif
+  " Filter out empty lines and bare '>>> ' prompts, then take the last line
+  let l:lines = filter(getbufline(l:buf, 1, '$'), 'v:val !~# "^\\s*$" && v:val !~# "^>>>\\s*$"')
+  if !empty(l:lines)
+    call setreg('+', l:lines[-1])
+    echo "Copied: " . l:lines[-1]
+  endif
+endfunction
+
+" Activate F5, F6, and mouse-drag copy ONLY for Python files and the Python REPL
+augroup PythonREPLSetup
+  autocmd!
+  autocmd FileType python nnoremap <buffer> <F5> :call RunInPythonREPL()<CR>
+  autocmd FileType python nnoremap <buffer> <F6> :call CopyLastPythonLine()<CR>
+
+  autocmd TerminalOpen,TerminalWinOpen * if expand('<afile>') =~# 'py -3.15'
+        \ | nnoremap <buffer> <F6> :call CopyLastPythonLine()<CR>
+        \ | tnoremap <buffer> <F6> <C-\><C-n>:call CopyLastPythonLine()<CR>a
+        \ | tnoremap <buffer> <LeftDrag> <C-\><C-n><LeftMouse>v<LeftDrag>
+        \ | vnoremap <buffer> <LeftRelease> "+ygva
+        \ | endif
+augroup END
 " }
 
 source ~/.vimrc.local
