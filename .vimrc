@@ -3,6 +3,7 @@
 "}
 
 " Environment {
+    filetype plugin indent on   " Automatically detect file types.
 
     " Identify platform {
         silent function! OSX()
@@ -17,7 +18,6 @@
     " }
 
     " Basics {
-        set nocompatible        " Must be first line
         if !WINDOWS()
             set shell=/bin/sh
         endif
@@ -73,105 +73,73 @@
 
 " Plugins {
 
-    " Setup Bundle Support {
-        " The next three lines ensure that the ~/.vim/bundle/ system works
-        filetype off
-        set rtp+=$HOME/.vim/bundle/Vundle.vim
-        call vundle#rc()
-        " TODO maybe migrate to vim-plug
-    " }
-
-    call vundle#begin()
-
-    Plugin 'VundleVim/Vundle.vim'
-    Plugin 'tpope/vim-surround' " Surrounding words with parentheses and stuff
-    Plugin 'scrooloose/nerdtree'
-    "Plugin 'jistr/vim-nerdtree-tabs'
-    Plugin 'ctrlpvim/ctrlp.vim'
-    "Plugin 'tacahiroy/ctrlp-funky'
-    "Plugin 'rking/ag.vim'   " deprecated
-    Plugin 'mileszs/ack.vim'   " deprecated
-    "Plugin 'smeggingsmegger/ag.vim'
-    "Plugin 'Shougo/unite.vim' " TODO ogarnąć to (zastępuje wszystko O.o)
-    Plugin 'mbbill/undotree'
-    Plugin 'osyo-manga/vim-over' " Hls durring writing substitues
-    Plugin 'tpope/vim-abolish.git' " Conversions between camelCase, snake_case
+    call plug#begin()
+    Plug 'tpope/vim-surround' " Surrounding words with parentheses and stuff
+    Plug 'scrooloose/nerdtree'
+    Plug 'junegunn/fzf.vim'
+    Plug 'mbbill/undotree'
+    Plug 'tpope/vim-abolish' " Conversions between camelCase, snake_case
     " Disabled for google
-    "Plugin 'tpope/vim-fugitive' " Git stuff
+    "Plug 'tpope/vim-fugitive' " Git stuff
     " TODO przeczytać manual do fugitive
 
     " Add/remove/changed markers on the side
     if has('nvim') || has('patch-8.0.902')
-      Plugin 'mhinz/vim-signify'
+      Plug 'mhinz/vim-signify'
     else
-      Plugin 'mhinz/vim-signify', { 'branch': 'legacy' }
+      Plug 'mhinz/vim-signify', { 'branch': 'legacy' }
     endif
 
 
-    Plugin 'nathanaelkane/vim-indent-guides' " Colors line indents
-    Plugin 'vim-airline/vim-airline' " Cool status line
-    Plugin 'vim-airline/vim-airline-themes'
-    Plugin 'bling/vim-bufferline' " Buffers in status line
+    Plug 'nathanaelkane/vim-indent-guides' " Colors line indents
+    Plug 'vim-airline/vim-airline' " Cool status line
+    Plug 'vim-airline/vim-airline-themes'
 
-    Plugin 'b3niup/numbers.vim'
-
-    "Plugin 'Lokaltog/vim-easymotion' " TODO też ogarnąć
-    "Plugin 'unblevable/quick-scope' " Podświetla znaki do f-motion
-    "Plugin 'vim-ctrlspace/vim-ctrlspace' "provides nice window with a list of
+    "Plug 'Lokaltog/vim-easymotion' " TODO też ogarnąć
+    "Plug 'unblevable/quick-scope' " Podświetla znaki do f-motion
+    "Plug 'vim-ctrlspace/vim-ctrlspace' "provides nice window with a list of
     "buffers
 
-    "Plugin 'spf13/vim-autoclose' " -- old spf13 version
+    Plug 'jiangmiao/auto-pairs' " -- full features version
+    "Plug 'Townk/vim-autoclose' " -- lite version
 
-    Plugin 'jiangmiao/auto-pairs' " -- full features version
+    Plug 'AndrewRadev/sideways.vim' " -- move elements sideways
 
-    "Plugin 'Townk/vim-autoclose' " -- lite version
-    Plugin 'AndrewRadev/sideways.vim' " -- move elements sideways
+    Plug 'vim-scripts/regreplop.vim'
+    "Plug 'godlygeek/csapprox' " Allows using gvim colorschemes in terminal
+    "Plug 'Olical/vim-syntax-expand' " Maaaybe?
 
-    Plugin 'vim-scripts/restore_view.vim'
-    Plugin 'vim-scripts/regreplop.vim'
-    "Plugin 'vim-scripts/sessionman.vim'
-    "Plugin 'godlygeek/csapprox' " Allows using gvim colorschemes in terminal
-    "Plugin 'kana/vim-textobj-user'
-    "Plugin 'kana/vim-textobj-indent'
-    "Plugin 'Olical/vim-syntax-expand' " Maaaybe?
+    Plug 'kana/vim-textobj-user'
+    "Plug 'kana/vim-textobj-indent'
+    Plug 'sgur/vim-textobj-parameter' " a, for parameters
+    Plug 'Julian/vim-textobj-variable-segment' " av for snake_case_segments
 
-    Plugin 'kana/vim-textobj-user'
-    Plugin 'sgur/vim-textobj-parameter' " a, for parameters
-    Plugin 'Julian/vim-textobj-variable-segment' " av for snake_case_segments
-
-    Plugin 'zenbro/mirror.vim'
-
-    Plugin 'dahu/vim-fanfingtastic'     " F's can go to next line
-    Plugin 'tpope/vim-repeat'           " . Works with compound commands
-    Plugin 'tpope/vim-unimpaired'       " Some cool mappings
-    Plugin 'tpope/vim-speeddating'      " <C-a> works for dates
-    " Plugin 'google/vim-searchindex'     " Show search summary
-    " Plugin 'ConradIrwin/vim-bracketed-paste'   " No need for set paste
-    Plugin 'chrisbra/vim-diff-enhanced' " Better algorithm for diffing
-    " Plugin 'kana/vim-smartword'       " Smarter word detection?
-    " Plugin 'sk1418/QFGrep'            " Ag on quickfix window
-    " Plugin 'kovisoft/slimv'
+    Plug 'dahu/vim-fanfingtastic'     " F's can go to next line
+    Plug 'tpope/vim-repeat'           " . Works with compound commands
+    Plug 'tpope/vim-unimpaired'       " Some cool mappings
+    Plug 'tpope/vim-speeddating'      " <C-a> works for dates
+    " Plug 'kovisoft/slimv'
 
     " General Programming {
-       Plugin 'scrooloose/syntastic' " Syntax checker
-       Plugin 'A.vim'
-       "Plugin 'mattn/webapi-vim' " Using webapi in vim?
-       "Plugin 'mattn/gist-vim' " What are gists?
-       Plugin 'scrooloose/nerdcommenter' " Commenting source code
-       "Plugin 'tpope/vim-commentary' " Alternative to commenting
-       Plugin 'godlygeek/tabular' " Aligning text
+       Plug 'scrooloose/syntastic' " Syntax checker
+       Plug 'vim-scripts/a.vim'
+       "Plug 'mattn/webapi-vim' " Using webapi in vim?
+       "Plug 'mattn/gist-vim' " What are gists?
+       "Plug 'scrooloose/nerdcommenter' " Commenting source code
+       Plug 'tpope/vim-commentary' " Alternative to commenting
+       Plug 'godlygeek/tabular' " Aligning text
        if executable('ctags')
-           Plugin 'majutsushi/tagbar' " Viewing functions and methods
+           Plug 'majutsushi/tagbar' " Viewing functions and methods
        endif
-       Plugin 'rust-lang/rust.vim'
+       Plug 'rust-lang/rust.vim'
     " }
     " Snippets & AutoComplete {
-        "Plugin 'Shougo/neocomplete.vim'
+        "Plug 'Shougo/neocomplete.vim'
         if !filereadable(expand('~/.at_google'))
-          Plugin 'Valloric/YouCompleteMe'
+          Plug 'Valloric/YouCompleteMe'
         endif
-        "Plugin 'SirVer/ultisnips'
-        Plugin 'honza/vim-snippets'
+        "Plug 'SirVer/ultisnips'
+        Plug 'honza/vim-snippets'
 
     "   if count(g:spf13_bundle_groups, 'snipmate')
     "       Bundle 'garbas/vim-snipmate'
@@ -197,16 +165,16 @@
     "   endif
     " }
     " Python {
-       "Plugin 'klen/python-mode' " Nice but slow..., need config
-       "Plugin 'python-mode/python-mode'
+       "Plug 'klen/python-mode' " Nice but slow..., need config
+       "Plug 'python-mode/python-mode'
        "Bundle 'python.vim'
     " }
     " JavaScript {
-        Plugin 'pangloss/vim-javascript'
-        Plugin 'othree/javascript-libraries-syntax.vim'
+        Plug 'pangloss/vim-javascript'
+        Plug 'othree/javascript-libraries-syntax.vim'
     " }
     " Yaml {
-        Plugin 'stephpy/vim-yaml'
+        Plug 'stephpy/vim-yaml'
     " }
     " Garbage can {
     " Writing {
@@ -238,19 +206,19 @@
     " }
     " }
     " Robot {
-        Plugin 'mfukar/robotframework-vim'
+        "Plug 'mfukar/robotframework-vim'
     " }
     " Lisp {
-        "Plugin 'luochen1990/rainbow'
+        "Plug 'luochen1990/rainbow'
     " }
     " Behave {
-        Plugin 'quentindecock/vim-cucumber-align-pipes'
+        Plug 'quentindecock/vim-cucumber-align-pipes'
     " }
     " Golang {
-        Plugin 'fatih/vim-go'
+        Plug 'fatih/vim-go'
     " }
 
-    call vundle#end()
+    call plug#end()
 " }
 
 " Plugins Config {
@@ -303,7 +271,7 @@
         " Risky stuff for using OverCommandLine
         " Works slovly
         "nnoremap : :OverCommandLine<CR>
-        nnoremap <Leader>: :OverCommandLine<CR>
+        "nnoremap <Leader>: :OverCommandLine<CR>
     " }
 
     " Fugitive {
@@ -322,13 +290,7 @@
     "}
 
     " Ctags {
-        set tags=./tags;/,~/.vimtags
-
-        " Make tags placed in .git/tags file available in all levels of a repository
-        let gitroot = substitute(system('git rev-parse --show-toplevel'), '[\n\r]', '', 'g')
-        if gitroot != ''
-            let &tags = &tags . ',' . gitroot . '/.git/tags'
-        endif
+        set tags=./tags;,tags;,.git/tags;,~/.vimtags
     " }
 
     " Tabularize {
@@ -388,6 +350,7 @@
     " vim-airline {
         let g:airline_powerline_fonts=1
         let g:airline#extensions#whitespace#symbol = '!'
+        let g:airline#extensions#tabline#enabled = 1
         let g:airline_theme = 'sol'
     " }
 
@@ -523,13 +486,7 @@
     set encoding=utf-8
     scriptencoding utf-8
 
-    if has('clipboard')
-        if has('unnamedplus')  " When possible use + register for copy-paste
-            set clipboard=unnamedplus
-        else         " On mac and Windows, use * register for copy-paste
-            set clipboard=unnamed
-        endif
-    endif
+    set clipboard^=unnamed,unnamedplus
 
     set shortmess+=filmnrxoOtT          " Abbrev. of messages (avoids 'hit enter')
     set viewoptions=cursor,folds,options,slash,unix
@@ -582,6 +539,7 @@
     set cursorline
     set lazyredraw                   " Don't redraw while running macros
     set completeopt-=preview         " Don't open scratch window on completion
+    set completeopt=menuone,noselect
 
     " TODO ogarnąć to sobie
     "highlight clear SignColumn      " SignColumn should match background
@@ -594,21 +552,28 @@
                                     " Selected characters/lines in visual mode
     endif
 
-    if has('statusline')
-        set laststatus=2
+    "if has('statusline')
+        "set laststatus=2
 
-        " Broken down into easily includeable segments
-        set statusline=%<%f\                     " Filename
-        set statusline+=%w%h%m%r                 " Options
-        "set statusline+=%{fugitive#statusline()} " Git Hotness
-        set statusline+=\ [%{&ff}/%Y]            " Filetype
-        set statusline+=\ [%{getcwd()}]          " Current dir
-        set statusline+=%=%-14.(%l,%c%V%)\ %p%%  " Right aligned file nav info
-    endif
+        "" Broken down into easily includeable segments
+        "set statusline=%<%f\                     " Filename
+        "set statusline+=%w%h%m%r                 " Options
+        ""set statusline+=%{fugitive#statusline()} " Git Hotness
+        "set statusline+=\ [%{&ff}/%Y]            " Filetype
+        "set statusline+=\ [%{getcwd()}]          " Current dir
+        "set statusline+=%=%-14.(%l,%c%V%)\ %p%%  " Right aligned file nav info
+    "endif
 
     set backspace=indent,eol,start
     set linespace=0                 " No extra spaces between rows
     set number                      " Line numbers on
+    set relativenumber
+    augroup NumberToggle
+      autocmd!
+      autocmd BufEnter,FocusGained,InsertLeave,WinEnter * if &nu && mode() != 'i' | set rnu   | endif
+      autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * if &nu                  | set nornu | endif
+    augroup END
+
     set showmatch                   " Show matching brackets/parenthesis
     "set matchpairs+=<:>
     set incsearch                   " Find as you type search
@@ -618,6 +583,7 @@
     set smartcase                   " Case sensitive when uc present
     set wildmenu                    " Show list instead of just completing
     set wildmode=list:longest,full  " Command <Tab> completion, list matches, then longest common part, then all.
+    set wildoptions=pum,fuzzy
     set whichwrap=b,s,h,l,<,>,[,]   " Backspace and cursor keys wrap too
     set scrolljump=5                " Lines to scroll when cursor leaves screen
     set scrolloff=3                 " Minimum lines to keep above and below cursor
@@ -625,6 +591,8 @@
     set list
     set listchars=tab:›\ ,trail:•,extends:#,nbsp:. " Highlight problematic whitespace
     set formatoptions+=j            " Removes comment leader when joining lines
+
+    set autochdir
 
     set splitright                  " Puts new vsplit windows to the right of the current
     set splitbelow                  " Puts new split windows to the bottom of the current
@@ -656,9 +624,6 @@
 " }
 
 " Autocmds {
-    " Always switch to the current file directory
-    autocmd BufEnter * if bufname("") !~ "^\[A-Za-z0-9\]*://" | lcd %:p:h | endif
-
     " Haskell {
     autocmd FileType haskell setlocal expandtab shiftwidth=2 softtabstop=2
     " Workaround vim-commentary for Haskell
@@ -740,7 +705,7 @@
             let directory = common_dir . dirname . '/'
             if exists("*mkdir")
                 if !isdirectory(directory)
-                    call mkdir(directory)
+                    call mkdir(directory, 'p')
                 endif
             endif
             if !isdirectory(directory)
@@ -759,9 +724,11 @@
 
 " Python Interpreter {
 
+let s:py_cmd = WINDOWS() ? 'py -3.15' : 'python3'
+
 function! RunInPythonREPL()
   update
-  let l:buf = bufnr('py -3.15')
+  let l:buf = bufnr(s:py_cmd)
 
   if l:buf == -1
     " 1. REPL doesn't exist yet: create split and start Python
@@ -775,7 +742,7 @@ function! RunInPythonREPL()
   endif
 
   let l:file = substitute(expand('%:p'), '\\', '/', 'g')
-  call term_sendkeys('py -3.15', "exec(open('" . l:file . "', encoding='utf-8').read())\<CR>")
+  call term_sendkeys(s:py_cmd, "exec(open('" . l:file . "', encoding='utf-8').read())\<CR>")
 endfunction
 
 " Copy the last non-empty output line from the Python terminal to the Windows clipboard
@@ -813,4 +780,3 @@ if filereadable(expand('~/.vimrc.local'))
 endif
 
 let did_meta_escape = 1
-filetype plugin indent on   " Automatically detect file types.
