@@ -808,7 +808,9 @@ augroup PythonREPLSetup
 augroup END
 " }
 
-source ~/.vimrc.local
+if filereadable(expand('~/.vimrc.local'))
+  execute 'source ' . fnameescape(expand('~/.vimrc.local'))
+endif
 
 let did_meta_escape = 1
 filetype plugin indent on   " Automatically detect file types.
