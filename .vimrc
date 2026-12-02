@@ -217,7 +217,6 @@
     " Golang {
         Plug 'fatih/vim-go'
     " }
-
     call plug#end()
 " }
 
@@ -267,13 +266,6 @@
         let g:undotree_SetFocusWhenToggle=1
     " }
 
-    " VimOver {
-        " Risky stuff for using OverCommandLine
-        " Works slovly
-        "nnoremap : :OverCommandLine<CR>
-        "nnoremap <Leader>: :OverCommandLine<CR>
-    " }
-
     " Fugitive {
         nnoremap <silent> <leader>gs :Gstatus<CR>
         nnoremap <silent> <leader>gd :Gdiff<CR>
@@ -309,6 +301,23 @@
         nmap <Leader>a<Bar> :Tabularize /<Bar><CR>
         vmap <Leader>a<Bar> :Tabularize /<Bar><CR>
     " }
+
+    " Vim-Commentary {
+    " Toggle comment (<leader>c<space> / <leader>cc)
+        nmap <leader>c<space> <Plug>CommentaryLine
+        xmap <leader>c<space> <Plug>Commentary
+        nmap <leader>cc <Plug>CommentaryLine
+        xmap <leader>cc <Plug>Commentary
+
+        " Motion-based commenting (<leader>c + motion, e.g. <leader>cip, <leader>c3j)
+        nmap <leader>c <Plug>Commentary
+
+        " Comment to end of line (<leader>c$)
+        nmap <leader>c$ <Plug>Commentary$ "
+
+        " Append comment at end of line (<leader>cA)
+        nmap <leader>cA A <C-r>=printf(&commentstring, '')<CR><Left><Left>
+        " }
 
     " TagBar {
         nnoremap <silent> <leader>tt :TagbarToggle<CR>
@@ -356,13 +365,6 @@
 
     " A.vim {
         nnoremap <Leader>h :A<CR>
-    " }
-
-    " Vim Session {
-        set sessionoptions=blank,buffers,curdir,folds,tabpages,winsize
-        "nmap <leader>sl :SessionList<CR>
-        "nmap <leader>ss :SessionSave<CR>
-        "nmap <leader>sc :SessionClose<CR>
     " }
 
     " Rainbow {
@@ -454,20 +456,9 @@
         vmap s <Plug>ReplaceVisual
     " }
 
-    " Ack {
-    cnoreabbrev ag Ack
-    cnoreabbrev aG Ack
-    cnoreabbrev Ag Ack
-    cnoreabbrev AG Ack
-    if executable('ag')
-      let g:ackprg = 'ag --vimgrep --smart-case'
-    endif
-    " }
-  
     " Sideways {
       nnoremap <C-j> :SidewaysLeft<CR>
       nnoremap <C-k> :SidewaysRight<CR>
-  
     " }
 " }
 
